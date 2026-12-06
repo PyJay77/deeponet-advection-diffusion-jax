@@ -4,7 +4,7 @@ This repository learns the solution operator $f \mapsto u$ of a 1D steady advect
 Everything is written in **JAX** with **Flax NNX** for the networks, **Optax** for optimization and **Orbax** for checkpointing.
 The training data come from a finite-difference solver, and the evaluation compares the two models on accuracy, PDE residual and boundary conditions.
 
-> The assignment text (*Deep Operator Networks Assignment*, K. Kumar) is not distributed with this repository. This project covers **only Questions 2 and 3**; Question 1 (learning the derivative operator) is not part of it. Section 6 maps every sub-question to what is implemented and lists the items still open.
+> The assignment text is in [docs/02-deeponet-assignment.pdf](docs/02-deeponet-assignment.pdf) and the lecture slides are in [docs/deeponet-slides.pdf](docs/deeponet-slides.pdf). This project covers **only Questions 2 and 3**; Question 1 (learning the derivative operator) is not part of it. Section 6 maps every sub-question to what is implemented and lists the items still open.
 
 ---
 
@@ -83,10 +83,10 @@ flowchart LR
 ```
 
 <p align="center">
-  <img src="assets/architecture/deeponet_architecture_slide14.png" alt="DeepONet architecture diagram from the lecture slides" width="800">
+  <img src="docs/figures/deeponet_architecture_slide14.png" alt="DeepONet architecture diagram from the lecture slides" width="800">
 </p>
 
-_Figure reproduced from K. Kumar, *DeepONet: Learning Operators with Neural Networks*, lecture slides, University of Texas at Austin, slide 14. All rights belong to the author. Reproduced unmodified._
+_Figure reproduced from K. Kumar, *DeepONet: Learning Operators with Neural Networks*, lecture slides ([docs/deeponet-slides.pdf](docs/deeponet-slides.pdf)), University of Texas at Austin, slide 14. All rights belong to the author. Reproduced unmodified._
 
 ### 3.2 DeepONet (Question 2)
 
@@ -173,10 +173,10 @@ flowchart LR
 ```
 
 <p align="center">
-  <img src="assets/architecture/pi_deeponet_architecture_slide30.png" alt="Physics-Informed DeepONet architecture diagram from the lecture slides" width="800">
+  <img src="docs/figures/pi_deeponet_architecture_slide30.png" alt="Physics-Informed DeepONet architecture diagram from the lecture slides" width="800">
 </p>
 
-_Figure reproduced from K. Kumar, *DeepONet: Learning Operators with Neural Networks*, lecture slides, University of Texas at Austin, slide 30. All rights belong to the author. Reproduced unmodified. The slide illustrates the architecture on the 1D Poisson equation $u'' = -f$; in this project the PDE residual is the advection-diffusion one above._
+_Figure reproduced from K. Kumar, *DeepONet: Learning Operators with Neural Networks*, lecture slides ([docs/deeponet-slides.pdf](docs/deeponet-slides.pdf)), University of Texas at Austin, slide 30. All rights belong to the author. Reproduced unmodified. The slide illustrates the architecture on the 1D Poisson equation $u'' = -f$; in this project the PDE residual is the advection-diffusion one above._
 
 ### 3.4 Training settings
 
@@ -309,7 +309,7 @@ No function can make both terms vanish. The disagreement is largest in the bound
 
 ## 6. Assignment coverage
 
-Status of each sub-question of the assignment, checked against the notebooks.
+Status of each sub-question of [the assignment](docs/02-deeponet-assignment.pdf), checked against the notebooks.
 
 ### Question 2: DeepONet
 
@@ -345,11 +345,11 @@ Status of each sub-question of the assignment, checked against the notebooks.
 │   ├── deepONet/                   # Orbax checkpoint of the DeepONet
 │   └── deepONetPhysics/            # Orbax checkpoint of the PI-DeepONet
 ├── Figs/                           # figures and metrics.csv written by evaluate_models.ipynb
-└── assets/
-    └── architecture/               # architecture figures reproduced from the lecture slides
+└── docs/
+    ├── 02-deeponet-assignment.pdf  # assignment text (this project: Questions 2 and 3)
+    ├── deeponet-slides.pdf         # lecture slides (K. Kumar, UT Austin)
+    └── figures/                    # architecture figures reproduced from the slides
 ```
-
-The assignment text and the lecture slides (K. Kumar, UT Austin) are kept locally in `docs/`, which is excluded from version control.
 
 ## 8. How to run
 
@@ -391,4 +391,4 @@ The notebooks import `numpy`, `scipy`, `matplotlib`, `jax`, `flax` (NNX API), `o
 - T. Chen, H. Chen, "Universal approximation to nonlinear operators by neural networks with arbitrary activation functions and its application to dynamical systems", *IEEE Trans. Neural Networks* 6(4), 911-917, 1995.
 - L. Lu, P. Jin, G. Pang, Z. Zhang, G. E. Karniadakis, "Learning nonlinear operators via DeepONet based on the universal approximation theorem of operators", *Nature Machine Intelligence* 3, 218-229, 2021.
 - S. Wang, H. Wang, P. Perdikaris, "Learning the solution operator of parametric partial differential equations with physics-informed DeepONets", *Science Advances* 7(40), eabi8605, 2021.
-- K. Kumar, "DeepONet: Learning Operators with Neural Networks", lecture slides and assignment, Scientific Machine Learning course, University of Texas at Austin.
+- K. Kumar, "DeepONet: Learning Operators with Neural Networks", lecture slides and assignment, Scientific Machine Learning course, University of Texas at Austin ([slides](docs/deeponet-slides.pdf), [assignment](docs/02-deeponet-assignment.pdf)).
