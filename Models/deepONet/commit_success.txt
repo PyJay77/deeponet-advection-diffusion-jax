@@ -1,0 +1,1 @@
+Checkpoint commit was successful to /home/andrea/Scrivania/Engineering/PINN/1D_AD_DeepONet/Models/deepONet
